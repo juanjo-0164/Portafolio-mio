@@ -2,213 +2,164 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juanjo · Desarrollador frontend</title>
 <meta name="description" content="Portafolio de Juan José Estrada Salazar, desarrollador frontend en formación.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <canvas id="lluvia" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
 <div class="halo" id="halo" aria-hidden="true"></div>
 
-<div class="lienzo">
-  <nav class="barra" id="barra" aria-label="Secciones">
-    <div class="marca"><strong>Juanjo</strong></div>
-    <div class="enlaces">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#habilidades">Habilidades</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#formacion">Formación</a>
-      <a href="#contacto">Contacto</a>
-    </div>
-    <div class="controles">
-      <button class="ctrl" id="musica" type="button" aria-pressed="false">♪ Música</button>
-      <button class="ctrl" id="lluvia-btn" type="button" aria-pressed="true">&lt;/&gt; Código</button>
-      <button class="ctrl redondo" id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">☾</button>
-    </div>
+<header class="nav">
+  <a class="marca" href="#inicio">JJ<span>_</span></a>
+  <nav class="links" id="links">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Skills</a>
+    <a href="#perfil">Perfil</a>
+    <a href="#formacion">Formación</a>
+    <a href="#contacto">Contacto</a>
   </nav>
-  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="barra" aria-label="Abrir menú">☰</button>
+  <div class="controles">
+    <button class="ctrl" id="musica" type="button" aria-pressed="false">♪</button>
+    <button class="ctrl" id="lluvia-btn" type="button" aria-pressed="true">&lt;/&gt;</button>
+    <button class="ctrl" id="tema" type="button" aria-label="Cambiar tema">☾</button>
+    <button class="ctrl menu" id="menu" type="button" aria-expanded="false" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
 
-  <header class="hero">
-    <p class="saludo">Hola, soy</p>
-    <h1>Juan José<span class="linea2"><em>Estrada</em> Salazar</span></h1>
-    <p class="intro">
-      <span class="cursor-escribe" id="rol">Desarrollador frontend en formación</span>.
-      Armo páginas web claras, bonitas y fáciles de usar con HTML, CSS y JavaScript, y me gusta que cada detalle tenga sentido.
-    </p>
-
-    <ul class="datos">
-      <li><b>Programa</b> ADSO, SENA</li>
-      <li><b>Stack</b> HTML · CSS · JS · Bootstrap</li>
-      <li><b>Código</b> <a href="https://github.com/juanjo-0164">github.com/juanjo-0164</a></li>
-    </ul>
-
-    <div class="columna-foto">
-      <div class="foto" aria-hidden="true"><span>JJ</span></div>
-      <div class="sticker">Buscando mi primera oportunidad</div>
+<section class="hero" id="inicio">
+  <div class="hero-texto">
+    <p class="etiqueta-hud">&gt; jugador: JUAN JOSÉ</p>
+    <h1 class="glitch" data-texto="JUAN JOSÉ">JUAN JOSÉ</h1>
+    <p class="rol">Soy <span id="escribe"></span><span class="cursor">|</span></p>
+    <p class="intro">Armo páginas web con HTML, CSS y JavaScript. Estudio Análisis y Desarrollo de Software en el SENA y busco mi primera misión como desarrollador frontend.</p>
+    <div class="botones">
+      <a class="btn principal" href="#proyectos">Ver misiones</a>
+      <a class="btn" href="#contacto">Iniciar contacto</a>
     </div>
-  </header>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="avatar"><span>JJ</span></div>
+    <p class="nivel-txt">NIVEL 1 · EN FORMACIÓN</p>
+  </div>
+</section>
 
-  <section id="proyectos" class="seccion" aria-labelledby="t-proyectos">
-    <h2 class="titulo" id="t-proyectos">Proyectos</h2>
-    <ul class="proyectos">
+<section class="stats" aria-label="Resumen">
+  <div><strong data-contar="4">0</strong><span>Proyectos</span></div>
+  <div><strong data-contar="6">0</strong><span>Tecnologías</span></div>
+  <div><strong data-contar="3">0</strong><span>Cursos extra</span></div>
+  <div><strong data-contar="1">0</strong><span>Programa en curso</span></div>
+</section>
 
-      <li class="caso p1" data-inclinable>
-        <h3>Mini Inventario de Videojuegos</h3>
-        <p>Agrego, edito, busco y elimino videojuegos. Todo se guarda en el navegador con LocalStorage, así que no se pierde al recargar.</p>
-        <div class="etiquetas"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>LocalStorage</span></div>
-        <div class="acciones-caso">
-          <button class="boton" type="button" aria-expanded="false">Ver detalle</button>
-          <a class="boton" href="https://github.com/juanjo-0164">Ver código</a>
-        </div>
-        <div class="detalle">Incluye formulario para agregar videojuegos, búsqueda, edición y eliminación. El código está separado en módulos de JavaScript para que sea más fácil de mantener.</div>
-      </li>
+<section id="proyectos" class="bloque">
+  <h2 class="titulo"><span>&gt;</span> Proyectos</h2>
+  <div class="filtros">
+    <button class="activo" type="button" data-filtro="todos">Todos</button>
+    <button type="button" data-filtro="web">Web</button>
+    <button type="button" data-filtro="bootstrap">Bootstrap</button>
+    <button type="button" data-filtro="equipo">En equipo</button>
+  </div>
+  <div class="grid-proy">
+    <article class="proy" data-cat="web">
+      <span class="rango">Misión 01</span>
+      <h3>Mini Inventario de Videojuegos</h3>
+      <p>Agrego, edito, busco y elimino videojuegos. Todo se guarda en el navegador con LocalStorage.</p>
+      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+      <a href="https://github.com/juanjo-0164">Ver código →</a>
+    </article>
+    <article class="proy" data-cat="bootstrap">
+      <span class="rango">Misión 02</span>
+      <h3>Laboratorio de temas</h3>
+      <p>Componentes de Bootstrap 5.3 y temas que cambian con variables CSS y el atributo data-tema.</p>
+      <div class="tags"><span>Bootstrap</span><span>Variables CSS</span></div>
+      <a href="https://github.com/juanjo-0164">Ver código →</a>
+    </article>
+    <article class="proy" data-cat="bootstrap">
+      <span class="rango">Misión 03</span>
+      <h3>Landing con Bootstrap</h3>
+      <p>Página de presentación responsiva armada con la rejilla y los componentes de Bootstrap.</p>
+      <div class="tags"><span>Bootstrap</span><span>HTML</span><span>CSS</span></div>
+      <a href="https://github.com/juanjo-0164">Ver código →</a>
+    </article>
+    <article class="proy" data-cat="equipo">
+      <span class="rango">Misión 04</span>
+      <h3>ZYRA</h3>
+      <p>Plataforma de bienestar emocional con inteligencia artificial, hecha en equipo. Mi parte fue la interfaz y la organización del trabajo.</p>
+      <div class="tags"><span>Trabajo en equipo</span><span>Interfaz</span><span>IA</span></div>
+    </article>
+  </div>
+</section>
 
-      <li class="caso p2" data-inclinable>
-        <h3>Laboratorio de temas</h3>
-        <p>Página con componentes de Bootstrap 5.3 y temas que cambian con variables CSS y el atributo data-tema.</p>
-        <div class="etiquetas"><span>Bootstrap 5.3</span><span>Variables CSS</span></div>
-        <div class="acciones-caso">
-          <button class="boton" type="button" aria-expanded="false">Ver detalle</button>
-          <a class="boton" href="https://github.com/juanjo-0164">Ver código</a>
-        </div>
-        <div class="detalle">Todos los componentes están en una sola página. Cambiar de tema no requiere recargar: solo cambia el valor de data-tema y las variables CSS hacen el resto.</div>
-      </li>
+<section id="habilidades" class="bloque">
+  <h2 class="titulo"><span>&gt;</span> Skills</h2>
+  <div class="skills">
+    <div class="skill"><span>HTML</span><div class="nivel"><i data-n="85"></i></div></div>
+    <div class="skill"><span>CSS</span><div class="nivel"><i data-n="80"></i></div></div>
+    <div class="skill"><span>JavaScript</span><div class="nivel"><i data-n="70"></i></div></div>
+    <div class="skill"><span>Bootstrap</span><div class="nivel"><i data-n="75"></i></div></div>
+    <div class="skill"><span>SQL</span><div class="nivel"><i data-n="55"></i></div></div>
+    <div class="skill"><span>Git y GitHub</span><div class="nivel"><i data-n="60"></i></div></div>
+  </div>
+</section>
 
-      <li class="caso p3" data-inclinable>
-        <h3>Landing con Bootstrap</h3>
-        <p>Página de presentación responsiva armada con la rejilla y los componentes de Bootstrap.</p>
-        <div class="etiquetas"><span>Bootstrap</span><span>HTML</span><span>CSS</span></div>
-        <div class="acciones-caso">
-          <button class="boton" type="button" aria-expanded="false">Ver detalle</button>
-          <a class="boton" href="https://github.com/juanjo-0164">Ver código</a>
-        </div>
-        <div class="detalle">Se adapta al celular y al computador gracias a la rejilla de Bootstrap. Es mi primer proyecto con este framework.</div>
-      </li>
+<section id="perfil" class="bloque perfil">
+  <div>
+    <h2 class="titulo"><span>&gt;</span> Perfil</h2>
+    <p class="lema">Me gusta construir cosas que la gente sí usa.</p>
+  </div>
+  <div>
+    <p>Empecé por curiosidad con la forma en que se ve una página. Hoy me interesa tanto el diseño como la lógica que la hace funcionar.</p>
+    <p>Busco mi primera oportunidad como desarrollador frontend para seguir aprendiendo con un equipo.</p>
+  </div>
+</section>
 
-      <li class="caso p4" data-inclinable>
-        <h3>ZYRA</h3>
-        <p>Plataforma de bienestar emocional con inteligencia artificial, hecha en equipo durante la formación. Mi parte fue la interfaz y la organización del trabajo.</p>
-        <div class="etiquetas"><span>Trabajo en equipo</span><span>Interfaz</span><span>IA</span></div>
-        <div class="acciones-caso">
-          <button class="boton" type="button" aria-expanded="false">Ver detalle</button>
-        </div>
-        <div class="detalle">Proyecto de grupo. Aprendí a repartir tareas, a acordar cómo se ve la interfaz y a integrar el trabajo de todos.</div>
-      </li>
+<section id="formacion" class="bloque">
+  <h2 class="titulo"><span>&gt;</span> Formación</h2>
+  <ol class="linea">
+    <li>
+      <strong>Análisis y Desarrollo de Software (ADSO)</strong>
+      <small>SENA · En curso</small>
+      <p>Programación, bases de datos, modelado de sistemas y desarrollo de aplicaciones web.</p>
+    </li>
+    <li>
+      <strong>Diseño frontend</strong>
+      <small>Curso complementario · SENA</small>
+      <p>Maquetación de interfaces y componentes con HTML, CSS y Bootstrap.</p>
+    </li>
+    <li>
+      <strong>Bocetación de diseño y UX/UI</strong>
+      <small>Curso complementario · SENA</small>
+      <p>Análisis de aplicaciones reales y diseño de pantallas antes de programar.</p>
+    </li>
+    <li>
+      <strong>Derechos fundamentales en el trabajo</strong>
+      <small>Curso complementario · SENA</small>
+      <p>Ciudadanía laboral, convenios de la OIT y mecanismos de protección de derechos.</p>
+    </li>
+  </ol>
+</section>
 
-    </ul>
-  </section>
-
-  <section id="habilidades" class="seccion" aria-labelledby="t-habilidades">
-    <h2 class="titulo" id="t-habilidades">Habilidades técnicas</h2>
-    <div class="nube">
-      <button class="gr rot1" type="button" data-uso="JavaScript: es la base de la lógica de mis aplicaciones, como el Mini Inventario de Videojuegos, con módulos y LocalStorage.">JavaScript</button>
-      <button class="md rot2" type="button" data-uso="HTML: es la estructura de todas mis páginas, desde la landing hasta el laboratorio de temas.">HTML</button>
-      <button class="md rot3" type="button" data-uso="CSS: lo uso para el diseño, las animaciones y los temas con variables CSS.">CSS</button>
-      <button class="pq" type="button" data-uso="Bootstrap 5: es la base de la landing y del laboratorio de temas, para armar la rejilla y los componentes rápido.">Bootstrap 5</button>
-      <button class="pq rot2" type="button" data-uso="Módulos ES: separo el código de JavaScript en archivos para que cada parte tenga una sola función.">Módulos ES</button>
-      <button class="gr sol rot3" type="button" data-uso="Git: lo uso para controlar las versiones de mis proyectos y guardar cada cambio.">Git</button>
-      <button class="md" type="button" data-uso="GitHub: es donde publico mis proyectos. Puedes ver mi trabajo en github.com/juanjo-0164.">GitHub</button>
-      <button class="pq rot1" type="button" data-uso="LocalStorage: guarda los datos en el navegador para que no se pierdan al recargar la página.">LocalStorage</button>
-      <button class="pq" type="button" data-uso="SQL: practico consultas para trabajar con bases de datos. Es una de las áreas que sigo fortaleciendo.">SQL</button>
-      <button class="pq rot3" type="button" data-uso="Diseño responsivo: cada página la pruebo para que se vea bien en el celular y en el computador.">Diseño responsivo</button>
-    </div>
-    <p class="explica" id="explica" aria-live="polite">Toca una tecnología para ver para qué la uso.</p>
-  </section>
-
-  <section id="sobre-mi" class="seccion" aria-labelledby="t-sobre">
-    <h2 class="titulo" id="t-sobre">Perfil</h2>
-    <div class="sobre">
-      <p class="lado">Me gusta construir cosas que la gente sí usa, y entender lo que pasa detrás de cada clic.</p>
-      <div class="globo">
-        <p>Estudio Análisis y Desarrollo de Software en el SENA. Empecé por curiosidad con la forma en que se ve una página, y hoy me interesa tanto el diseño como la lógica que la hace funcionar.</p>
-        <p>Busco mi primera oportunidad como desarrollador frontend para seguir aprendiendo con un equipo y entregar productos que funcionen bien para quien los usa.</p>
-      </div>
-    </div>
-
-    <div class="tres">
-      <article>
-        <h3>Cómo trabajo</h3>
-        <p>Primero entiendo qué necesita el usuario, después dibujo la estructura y al final cuido los detalles visuales y el código.</p>
-      </article>
-      <article>
-        <h3>Lo que me importa</h3>
-        <p>Que el código sea limpio, que se entienda y que la página se vea bien en el celular y en el computador.</p>
-      </article>
-      <article>
-        <h3>Lo que sigo aprendiendo</h3>
-        <p>Frameworks de JavaScript, bases de datos y cómo conectar el frontend con una API real.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="actitud" class="seccion" aria-labelledby="t-actitud">
-    <h2 class="titulo" id="t-actitud">Habilidades blandas</h2>
-    <div class="blandas">
-      <article class="blanda b1">
-        <h3>Trabajo en equipo</h3>
-        <p class="situacion">ZYRA fue un proyecto de grupo. Me tocó organizar el trabajo y coordinar la interfaz para que todos avanzáramos juntos.</p>
-      </article>
-      <article class="blanda b2">
-        <h3>Aprendizaje autónomo</h3>
-        <p class="situacion">Practiqué SQL y Bootstrap por mi cuenta, más allá de lo que pedía el curso.</p>
-      </article>
-      <article class="blanda b3">
-        <h3>Resolución de problemas</h3>
-        <p class="situacion">En el Mini Inventario trabajé para que los datos se guardaran con LocalStorage y no se perdieran al recargar la página.</p>
-      </article>
-      <article class="blanda b4">
-        <h3>Pensar en quien usa</h3>
-        <p class="situacion">Antes de programar, pienso en qué necesita la persona que va a usar la página y cómo lo va a encontrar.</p>
-      </article>
-    </div>
-  </section>
-
-  <section id="formacion" class="seccion" aria-labelledby="t-formacion">
-    <h2 class="titulo" id="t-formacion">Formación</h2>
-    <ol class="linea-tiempo">
-      <li>
-        <h3>Análisis y Desarrollo de Software (ADSO)</h3>
-        <p class="sub">SENA · En curso</p>
-        <p>Programación, bases de datos, modelado de sistemas y desarrollo de aplicaciones web.</p>
-      </li>
-      <li>
-        <h3>Diseño frontend</h3>
-        <p class="sub">Curso complementario · SENA</p>
-        <p>Maquetación de interfaces y componentes con HTML, CSS y Bootstrap.</p>
-      </li>
-      <li>
-        <h3>Bocetación de diseño y UX/UI</h3>
-        <p class="sub">Curso complementario · SENA</p>
-        <p>Análisis de aplicaciones reales, diferencias entre experiencia e interfaz, y diseño de pantallas antes de programar.</p>
-      </li>
-      <li>
-        <h3>Derechos fundamentales en el trabajo</h3>
-        <p class="sub">Curso complementario · SENA</p>
-        <p>Ciudadanía laboral, convenios de la OIT y mecanismos de protección de derechos.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section id="contacto" class="contacto" aria-labelledby="t-contacto">
-    <div class="circulo" aria-hidden="true"></div>
-    <h2 id="t-contacto">Contacto</h2>
+<section id="contacto" class="bloque">
+  <div class="contacto">
+    <p class="etiqueta-hud">&gt; nuevo mensaje</p>
+    <h2>Hablemos<span>.</span></h2>
     <p>Si tienes un proyecto, una vacante o quieres conversar sobre desarrollo web, escríbeme.</p>
     <div class="acciones">
-      <a class="fuerte" href="mailto:tucorreo@ejemplo.com">Enviar correo</a>
-      <button class="copiar" id="copiar" type="button" data-correo="tucorreo@ejemplo.com">Copiar correo</button>
-      <a class="suave" href="https://github.com/juanjo-0164">Ver mi GitHub</a>
+      <a class="btn principal" href="mailto:juan.sena.0164@gmail.com">Enviar correo</a>
+      <button class="btn" id="copiar" type="button" data-correo="juan.sena.0164@gmail.com">Copiar correo</button>
+      <a class="btn" href="https://github.com/juanjo-0164">Ver mi GitHub</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>Juan José Estrada Salazar</footer>
-</div>
+<footer>© Juan José Estrada Salazar · Hecho a mano con HTML, CSS y JS</footer>
 
 <script src="script.js" defer></script>
-
 </body>
 </html>
