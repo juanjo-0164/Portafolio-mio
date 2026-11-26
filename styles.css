@@ -1,23 +1,28 @@
 /* styles.css: portafolio con estilo gamer */
 :root {
-  --fondo: #0E1F20;
-  --fondo2: #142B2C;
-  --texto: #EAF6F1;
-  --suave: #9FB8B0;
-  --neon: #5CFFB1;
-  --coral: #FF5F4A;
-  --mostaza: #FFD23F;
-  --lila: #B388FF;
+  --fondo: #1A1530;
+  --fondo2: #241D40;
+  --texto: #F4EEFF;
+  --suave: #B7ADD6;
+  --acento: #E8704A;
+  --acento2: #F2C14E;
+  --acento3: #FF8FA3;
+  --linea: rgba(255, 255, 255, .1);
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --texto-base: "Manrope", system-ui, sans-serif;
   --mx: 50%;
   --my: 30%;
 }
 [data-theme="light"] {
-  --fondo: #F3F8F5;
+  --fondo: #F8F5FC;
   --fondo2: #FFFFFF;
-  --texto: #10201E;
-  --suave: #4E6661;
+  --texto: #241D40;
+  --suave: #6A5F8A;
+  --acento: #C4502B;
+  --acento2: #B88A1E;
+  --acento3: #D9466E;
+  --linea: rgba(36, 29, 64, .1);
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 body {
@@ -429,4 +434,53 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .bloque { opacity: 1; transform: none; }
+}
+/* ===== Toques divertidos (solo con mouse) ===== */
+@media (hover: hover) {
+  .links a:hover { animation: sacudir .4s ease; }
+  .btn:hover { animation: bailar .5s ease; }
+  .rango { display: inline-block; transform: rotate(-3deg); }
+  .proy:hover .rango { animation: sticker .6s ease; }
+  .avatar:hover { animation: girar .8s ease; }
+  .stats div:hover { animation: rebotar .5s ease; }
+  .filtros button:hover { transform: translateY(-2px) rotate(-2deg); }
+  .filtros button { transition: transform .2s, background .2s; }
+}
+
+@keyframes sacudir {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+@keyframes bailar {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px) rotate(-1.5deg); }
+  60% { transform: translateY(-2px) rotate(1deg); }
+}
+@keyframes sticker {
+  0% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.12); }
+  100% { transform: rotate(-3deg) scale(1); }
+}
+@keyframes girar {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rebotar {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06) translateY(-4px); }
+  100% { transform: scale(1); }
+}
+
+/* Botones y tarjetas más redondeados, como de videojuego */
+.btn, .ctrl, .filtros button { border-radius: 999px; }
+.stats div { border-radius: 22px; }
+
+/* Botón principal con brillo al pasar */
+.btn.principal:hover {
+  box-shadow: 0 0 0 4px rgba(242, 193, 78, .25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a:hover, .btn:hover, .proy:hover .rango, .avatar:hover, .stats div:hover { animation: none; }
 }
